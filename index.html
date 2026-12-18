@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rapido Clone — Bike Taxi, Auto & Cab</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Header -->
+  <header class="navbar">
+    <div class="logo">rapido</div>
+    <span class="city-badge">📍 Hyderabad</span>
+  </header>
+
+  <!-- Main Split Layout -->
+  <main class="app-layout">
+    <!-- Left Booking Panel -->
+    <section class="booking-panel">
+      <h1>Where are you going?</h1>
+
+      <!-- Pickup & Drop Inputs -->
+      <div class="location-box">
+        <div class="input-row">
+          <span class="dot green"></span>
+          <select id="pickupSelect" onchange="updateRoute()"></select>
+        </div>
+        <div class="connector-line"></div>
+        <div class="input-row">
+          <span class="dot red"></span>
+          <select id="dropSelect" onchange="updateRoute()"></select>
+        </div>
+      </div>
+
+      <div class="route-summary" id="routeSummary">
+        Distance: <strong>0 km</strong> • Est. time: <strong>0 min</strong>
+      </div>
+
+      <!-- Vehicle Options -->
+      <div class="vehicle-list" id="vehicleList"></div>
+
+      <!-- Book Button -->
+      <button class="book-btn" id="bookBtn" onclick="bookRide()">Book Bike</button>
+    </section>
+
+    <!-- Right Interactive Map -->
+    <section class="map-panel">
+      <div id="map"></div>
+    </section>
+  </main>
+
+  <!-- Live Ride Status Modal -->
+  <div class="modal-backdrop" id="rideModal">
+    <div class="modal-card">
+      <div class="modal-top">
+        <div>
+          <span class="status-pill" id="statusPill">SEARCHING</span>
+          <h2 id="rideStatusTitle">Finding a Captain near you...</h2>
+          <p id="rideSubtext">Please wait a moment</p>
+        </div>
+        <button class="close-btn" onclick="cancelRide()">✕</button>
+      </div>
+
+      <div class="captain-card" id="captainCard" style="display:none;">
+        <div class="captain-avatar">🧑‍✈️</div>
+        <div class="captain-info">
+          <strong id="captainName">Ramesh Kumar</strong>
+          <div class="captain-meta" id="captainMeta">TS 09 AB 4821 • Honda Activa • ★ 4.8</div>
+        </div>
+        <div class="otp-box">
+          <span>OTP</span>
+          <strong id="rideOtp">4921</strong>
+        </div>
+      </div>
+
+      <div class="ride-bill">
+        <span id="modalVehicle">Bike</span>
+        <strong id="modalFare">₹0</strong>
+      </div>
+
+      <button class="cancel-btn" id="modalActionBtn" onclick="cancelRide()">Cancel Ride</button>
+    </div>
+  </div>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
